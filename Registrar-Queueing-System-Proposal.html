@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrar Queueing System Project Proposal</title>
+  <style>
+    @page { size: A4; margin: 18mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e8ede8; color: #243b30; font: 14px/1.55 Arial, sans-serif; }
+    .page { max-width: 794px; min-height: 1050px; margin: 22px auto; padding: 55px 62px; background: #fff; box-shadow: 0 5px 20px #173e2b1a; }
+    .page + .page { break-before: page; }
+    h1, h2, h3 { color: #194936; line-height: 1.2; }
+    h1 { margin: 14px 0 8px; font-size: 32px; }
+    h2 { margin: 0 0 16px; font-size: 24px; }
+    h3 { margin: 19px 0 6px; font-size: 16px; }
+    p { margin: 0 0 10px; }
+    ul, ol { padding-left: 22px; margin: 6px 0 12px; }
+    li { margin: 0 0 5px; }
+    .eyebrow { color: #528164; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .meta { margin: 22px 0; padding: 14px 16px; background: #edf5eb; }
+    .section-number { color: #5d916d; font-size: 12px; font-weight: bold; letter-spacing: .1em; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    th, td { padding: 8px; border: 1px solid #d7e3d9; text-align: left; vertical-align: top; }
+    th { background: #eaf3e9; color: #244d37; }
+    .small { color: #577061; font-size: 12px; }
+    @media print { body { background: white; } .page { max-width: none; min-height: 0; margin: 0; padding: 0; box-shadow: none; } }
+    @media screen and (max-width: 600px) { .page { min-height: 0; margin: 0 0 10px; padding: 26px 20px; } table { font-size: 12px; } }
+  </style>
+</head>
+<body>
+<article>
+  <section class="page">
+    <div class="eyebrow">Project proposal</div>
+    <h1>Registrar Queueing System</h1>
+    <p>A local queue management system for students, visitors and registrar staff</p>
+    <div class="meta"><strong>Prepared for:</strong> School Registrar Office<br><strong>Prepared by:</strong> [Group, members and section]<br><strong>Date:</strong> [Date]</div>
+    <h2>Project overview</h2>
+    <p>The Registrar Queueing System is proposed to help the registrar office manage visitors in a clear order and direct them to the correct service counter. It provides a student kiosk, a public display and a staff dashboard that share one queue.</p>
+    <p>Students select a transaction and print a queue ticket. Staff select one of six counters to call and assist visitors. The public display shows the number being served at each counter, and the staff dashboard records completed and absent visits for daily reports.</p>
+    <p><strong>Request:</strong> Review the requirements and approve a supervised pilot after the equipment, testing and security requirements have been agreed.</p>
+    <h3>Intended users</h3>
+    <ul><li><strong>Students and visitors:</strong> request a ticket and watch for their number.</li><li><strong>Registrar staff:</strong> manage the queue at their assigned counters.</li><li><strong>Registrar management:</strong> review daily transaction reports.</li></ul>
+  </section>
+  <section class="page">
+    <div class="section-number">01</div><h2>Problem and client need</h2>
+    <p>Walk-in registrar services need an understandable way to maintain arrival order, call the next visitor and identify the correct counter. Without a shared view, visitors may be unsure when to proceed, while staff must coordinate the line manually.</p>
+    <p>The intended beneficiaries are the registrar office, its staff, students and other visitors. The current waiting time, frequency of queue errors and user experience should be measured with the office before a pilot. No measured improvement is claimed at this stage.</p>
+    <div class="section-number">02</div><h2>Proposed system</h2>
+    <p>The project provides three separate web interfaces connected to a shared local queue:</p>
+    <ol><li><strong>Student kiosk:</strong> Select COR, TOR, clearance processing or general inquiry; receive and print a sequential queue number.</li><li><strong>Public display:</strong> Show the current number at each of six counters and highlight the latest call. The system can announce a called or recalled number when voice playback is available.</li><li><strong>Staff dashboard:</strong> Select a counter, call the next printed ticket, recall a number, mark a visitor served or absent, and review or download daily reports.</li></ol>
+    <h3>Scope and limits</h3>
+    <p>The current project is a local prototype. It does not provide online appointments, student records integration or staff user accounts. The server computer must remain available while the system is in use.</p>
+    <div class="section-number">03</div><h2>Objectives and value</h2>
+    <ul><li>Provide a visible, consistent order for visitors requesting registrar services.</li><li>Allow staff to manage separate counters while sharing the same queue.</li><li>Record served and absent outcomes and make daily reporting easier.</li><li>Compare waiting-time observations and feedback before and after a pilot; agree measurable targets with the registrar.</li></ul>
+  </section>
+  <section class="page">
+    <div class="section-number">04</div><h2>Technology and requirements</h2>
+    <table><thead><tr><th>Area</th><th>Current project or requirement</th></tr></thead><tbody>
+      <tr><td>Languages</td><td>HTML5, CSS and JavaScript.</td></tr>
+      <tr><td>Tools and runtime</td><td>Vite for the web applications and Node.js for the shared local server. PDF reports use the project’s PDF library.</td></tr>
+      <tr><td>Queue data</td><td>A local JSON file stores active tickets and daily report records, including ticket number, service, counter, timestamps and outcome.</td></tr>
+      <tr><td>Equipment</td><td>A server computer, student kiosk, ticket printer, public display and speakers. Separate devices need a suitable local network.</td></tr>
+      <tr><td>Connectivity</td><td>The three applications run on separate local ports and share the server’s queue. The host must remain running.</td></tr>
+      <tr><td>Privacy and security</td><td>The current staff dashboard has no authentication and network traffic is not encrypted. Add appropriate access controls and secure transport before use beyond a trusted prototype environment.</td></tr>
+      <tr><td>Backups</td><td>Back up the queue data file regularly and agree who is responsible for restoring it.</td></tr>
+    </tbody></table>
+    <div class="section-number">05</div><h2>Implementation and deliverables</h2>
+    <ol><li><strong>Confirm:</strong> Validate services, counter procedures, hardware and pilot goals with the registrar.</li><li><strong>Prepare:</strong> Configure the kiosk, printer, display, staff devices and backups.</li><li><strong>Test:</strong> Verify each interface, concurrent staff actions, reports, printing and announcements.</li><li><strong>Pilot:</strong> Train staff, observe live use and record issues and feedback.</li><li><strong>Review:</strong> Correct issues and request approval before wider deployment.</li></ol>
+    <p><strong>Deliverables:</strong> Working kiosk, public display, staff dashboard, PDF reporting and setup instructions.</p>
+    <p><strong>Schedule:</strong> [Start date, end date and duration to be agreed.]<br><strong>Owners:</strong> [Project team, technical contact and registrar sponsor to be confirmed.]</p>
+  </section>
+  <section class="page">
+    <div class="section-number">06</div><h2>Risks, testing and approval</h2>
+    <table><thead><tr><th>Risk or constraint</th><th>Response / test</th></tr></thead><tbody>
+      <tr><td>Printer failure or cancelled print</td><td>Test the printer and paper supply. The browser cannot verify physical printing; a ticket becomes callable when the print dialog closes, including after cancellation.</td></tr>
+      <tr><td>Host, network or data failure</td><td>Test recovery and keep regular backups of the local queue data file.</td></tr>
+      <tr><td>Voice playback unavailable</td><td>Test speakers and Windows speech settings. Browser playback on a separate device may require interaction or allow-listing.</td></tr>
+      <tr><td>Multiple staff and counter assignments</td><td>Test simultaneous calls and recalls; staff should coordinate counter selection because a counter is not reserved by selecting it.</td></tr>
+      <tr><td>Privacy or unauthorized access</td><td>Limit prototype access and review authentication, network security and data retention before deployment.</td></tr>
+    </tbody></table>
+    <p><strong>Acceptance:</strong> The registrar and project team should agree test results, usability feedback and pilot conditions before approving implementation.</p>
+    <div class="section-number">07</div><h2>Cost and budget summary</h2>
+    <table><thead><tr><th>Item</th><th>Basis</th><th>Amount</th></tr></thead><tbody>
+      <tr><td>Development and labour</td><td>Hours × agreed rate</td><td>₱ [ &nbsp;&nbsp;&nbsp;&nbsp; ]</td></tr>
+      <tr><td>Hosting / domain</td><td>If required</td><td>₱ [ &nbsp;&nbsp;&nbsp;&nbsp; ]</td></tr>
+      <tr><td>Hardware and devices</td><td>Supplier quotations</td><td>₱ [ &nbsp;&nbsp;&nbsp;&nbsp; ]</td></tr>
+      <tr><td>Software / licences</td><td>As applicable</td><td>₱ [ &nbsp;&nbsp;&nbsp;&nbsp; ]</td></tr>
+      <tr><td>Training and deployment</td><td>Sessions / hours</td><td>₱ [ &nbsp;&nbsp;&nbsp;&nbsp; ]</td></tr>
+      <tr><td>Contingency</td><td>Rate to be agreed</td><td>₱ [ &nbsp;&nbsp;&nbsp;&nbsp; ]</td></tr>
+    </tbody></table>
+    <p><strong>Budget request:</strong> One-time ₱ [ &nbsp;&nbsp;&nbsp; ]; annual recurring ₱ [ &nbsp;&nbsp;&nbsp; ].<br><strong>Funding source:</strong> [To be confirmed.]</p>
+    <p class="small">Confirm prices and attach quotations before submitting the budget.</p>
+  </section>
+</article>
+</body>
+</html>

@@ -1,0 +1,5 @@
+node_modules/
+dist/
+queue-data.json
+queue-data.json.tmp
+.gmail-credentials.xml
